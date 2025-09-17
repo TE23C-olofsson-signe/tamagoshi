@@ -1,0 +1,3 @@
+﻿
+Tamagoshi tama = new();
+
