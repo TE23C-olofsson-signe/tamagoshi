@@ -2,62 +2,69 @@ using System.Runtime.CompilerServices;
 
 public class Tamagoshi
 {
-    private int hunger;
-    private int bordom;
-    private List<string> words = new List<string>() { "Hewwo" };
-    private bool isAlive;
-    public string name;
+    private int _hunger;
+    private int _bordom;
+    private List<string> _words = new List<string>() { "Hewwo" };
+    private bool _isAlive;
+    public string Name;
 
     public Tamagoshi()
     {
-
+        _isAlive=true; 
     }
 
     public void Feed()
     {
-        Console.WriteLine($"[{name}] eats and becomes less hungry");
-        hunger -= 2;
-        if (hunger < 0)
+        Console.WriteLine($"[{Name}] eats and becomes less hungry");
+        _hunger -= 2;
+        if (_hunger < 0)
         {
-            hunger = 0;
+            _hunger = 0;
         }
     }
 
     public void Hi()
     {
-        int wordnum = Random.Shared.Next(words.Count);
-        Console.WriteLine($"[{name}] says: {words[wordnum]}");
+        int wordnum = Random.Shared.Next(_words.Count);
+        Console.WriteLine($"[{Name}] says: {_words[wordnum]}");
         Reducebordom(); 
     }
 
     public void Teach(string word)
     {
-
+        Console.WriteLine($"[{Name}] learns: {word}");
+        _words.Add(word);
+        Reducebordom(); 
     }
 
     public void Tick()
     {
-        hunger++;
-        bordom++;
+        _hunger++;
+        _bordom++;
 
-        if (hunger > 0 || bordom > 0)
+        if (_hunger > 0 || _bordom > 0)
         {
-            isAlive = false;
+            _isAlive = false;
         }
     }
 
     public void PrintStats()
     {
-        Console.WriteLine($"Name: {name} || Hunger: {hunger} || Boredom: {bordom} || Vocabulary: {words.Count} ||  ");
+        Console.WriteLine($"Name: {Name} || Hunger: {_hunger} || Boredom: {_bordom} || Vocabulary: {_words.Count} ||  ");
     }
 
     public bool GetAlive()
     {
-        return true;
+        return _isAlive;
     }
 
-    public void Reducebordom() 
+    public void Reducebordom()
     {
-        
+        Console.WriteLine($"[{Name}] is less bored");
+        _bordom -= 2; 
+        if (_bordom<0)
+        {
+            _bordom = 0; 
+        }
     }
 }
